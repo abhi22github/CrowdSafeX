@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Camera Fall Detection</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        overflow-x: hidden;
+        background-color: white;
+    }
+    .bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+    }
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: -1;
+    }
+    .camera-card {
+        max-width: 700px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        background-color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+    #camera-container {
+        margin-top: 20px;
+    }
+    video, img {
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<!--<video autoplay muted loop class="bg-video">
+    <source src="{{ url_for('static', filename='1.mp4') }}" type="video/mp4">
+</video>-->
+<div class="overlay"></div>
+
+<div class="camera-card">
+    <h2 class="mb-4">Live Camera Fall Detection</h2>
+
+    <div class="d-grid gap-2 mb-3">
+        <button class="btn btn-primary btn-lg" onclick="startCamera()">Start Camera</button>
+        <button class="btn btn-danger btn-lg" onclick="stopCamera()">Stop Camera</button>
+    </div>
+
+    <div id="camera-container" style="display:none;">
+        <img id="camera-feed" width="100%" height="360">
+    </div>
+
+    <div class="d-grid gap-2 mt-4">
+        <button class="btn btn-secondary btn-lg" onclick="location.href='/'">Back to Dashboard</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function startCamera() {
+        fetch("/start_camera");
+        document.getElementById("camera-feed").src = "/camera_feed";
+        document.getElementById("camera-container").style.display = "block";
+    }
+
+    function stopCamera() {
+        fetch("/stop_camera");
+        document.getElementById("camera-feed").src = "";
+        document.getElementById("camera-container").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

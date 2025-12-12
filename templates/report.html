@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensor Data Report</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        overflow-x: hidden;
+        background-color: white;
+    }
+    .bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -2;
+    }
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: -1;
+    }
+    .report-card {
+        max-width: 900px;
+        margin: 50px auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        background-color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        z-index: 1;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    table {
+        width: 100%;
+    }
+    th, td {
+        text-align: center;
+        vertical-align: middle;
+    }
+    th {
+        background-color: #0d6efd;
+        color: #fff;
+    }
+    tbody tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+    .back-btn {
+        margin-top: 20px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<!--<video autoplay muted loop class="bg-video">
+    <source src="{{ url_for('static', filename='1.mp4') }}" type="video/mp4">
+</video>-->
+<div class="overlay"></div>
+
+<div class="report-card">
+    <h2>Sensor Data Report</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Emergency Data</th>
+                    <th>Location</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                    <tr>
+                        <td>{{ row.sensor1 }}</td>
+                        <td>{{ row.sensor2 }}</td>
+                        <td>{{ row.sensor3 }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="back-btn">
+        <button class="btn btn-secondary btn-lg" onclick="location.href='/'">Back to Dashboard</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
